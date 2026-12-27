@@ -6,99 +6,173 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Nestiz Gift Market</title>
+<title>Nestiz Gift Market</title>
 
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <style>
+<style>
 
-    body {
+* { box-sizing: border-box; }
 
-      margin: 0;
+body {
 
-      padding: 20px;
+  margin: 0;
 
-      background: #10131b;
+  padding: 20px;
 
-      color: white;
+  background: #10111a;
 
-      font-family: Arial, sans-serif;
+  color: white;
 
-      text-align: center;
+  font-family: Arial, sans-serif;
 
-    }
+}
 
-    h1 { color: #d78aff; }
+h1 { color: #c58aff; text-align: center; }
 
-    .card {
+.subtitle { color: #aaa; text-align: center; }
 
-      background: #202638;
+input {
 
-      padding: 20px;
+  width: 100%;
 
-      border-radius: 16px;
+  padding: 14px;
 
-      margin-top: 20px;
+  margin: 20px 0;
 
-    }
+  border: 1px solid #39334b;
 
-    button {
+  border-radius: 12px;
 
-      background: #a855f7;
+  background: #1d1b29;
 
-      color: white;
+  color: white;
 
-      border: 0;
+  font-size: 16px;
 
-      padding: 14px 24px;
+}
 
-      border-radius: 12px;
+.card {
 
-      font-size: 17px;
+  background: #201e2d;
 
-      margin-top: 15px;
+  border: 1px solid #383047;
 
-    }
+  border-radius: 16px;
 
-  </style>
+  padding: 18px;
+
+  margin-bottom: 15px;
+
+}
+
+.gift { font-size: 42px; }
+
+.price { color: #c58aff; font-weight: bold; }
+
+button {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  background: #9855d8;
+
+  color: white;
+
+  font-size: 16px;
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-  <h1>🎁 Nestiz Gift Market</h1>
+<h1>🎁 Nestiz Gift Market</h1>
 
-  <p>Добро пожаловать в наш магазин подарков!</p>
+<p class="subtitle">Маркетплейс Telegram-подарков</p>
+
+<input id="search" placeholder="🔎 Поиск подарков...">
+
+<div id="catalog">
 
   <div class="card">
 
-    <h2>Подарки</h2>
+    <div class="gift">🐻</div>
 
-    <p>Здесь скоро появятся подарки Telegram.</p>
+    <h2>Плюшевый мишка</h2>
 
-    <button onclick="showMessage()">Открыть каталог</button>
+    <p class="price">Демо-цена: 100 Stars</p>
+
+    <button onclick="details('Плюшевый мишка')">Подробнее</button>
 
   </div>
 
-  <script>
+  <div class="card">
 
-    const tg = window.Telegram.WebApp;
+    <div class="gift">🌹</div>
 
-    tg.ready();
+    <h2>Роза</h2>
 
-    tg.expand();
+    <p class="price">Демо-цена: 50 Stars</p>
 
-    function showMessage() {
+    <button onclick="details('Роза')">Подробнее</button>
 
-      tg.showAlert("Каталог скоро появится!");
+  </div>
 
-    }
+  <div class="card">
 
-  </script>
+    <div class="gift">🎂</div>
+
+    <h2>Торт</h2>
+
+    <p class="price">Демо-цена: 75 Stars</p>
+
+    <button onclick="details('Торт')">Подробнее</button>
+
+  </div>
+
+</div>
+
+<script>
+
+const tg = window.Telegram.WebApp;
+
+tg.ready();
+
+tg.expand();
+
+function details(name) {
+
+  tg.showAlert(name + " — демонстрационная карточка подарка.");
+
+}
+
+document.getElementById("search").addEventListener("input", function() {
+
+  const value = this.value.toLowerCase();
+
+  document.querySelectorAll(".card").forEach(card => {
+
+    card.style.display = card.innerText.toLowerCase().includes(value)
+
+      ? "block" : "none";
+
+  });
+
+});
+
+</script>
 
 </body>
 
